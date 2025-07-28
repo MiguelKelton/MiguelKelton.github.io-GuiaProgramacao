@@ -261,12 +261,23 @@
     <div id="rules" class="secao">
         <h3 class="secao_titulo3">Rules {</h3>
         <h3 class="secao_titulo4">Regras</h3>
+
         <p class="texto_ex">O que é?</p>
         <p class="texto_linguagens">As Rules desempenham um papel crucial nos objetos de transação em 
         GeneXus, pois permitem programar e controlar o comportamento da transação em diferentes momentos. 
         Com elas, é possível atribuir valores padrão, realizar validações de dados, definir chaves compostas, 
         exibir mensagens, impedir a edição de campos e muito mais.</p>
+
+
         <p class="texto_ex">Error</p>
+        <p class="texto_linguagens">A regra Error é usada para interromper o salvamento de uma transação e 
+        exibir uma mensagem de erro personalizada ao usuário. Ela normalmente é usada para validar dados 
+        antes que a transação seja gravada no banco.</p>
+        <p class="texto_ex">Exemplo:</p>
+        <div class="container_cod">
+        <p class="texto_cod"><code>Error("Mensagem de erro") if condição;</code></p>
+        <button onclick="copiarTexto(this)"><img src="./imagens/copy.svg" alt="Copiar"></button>
+        </div>
         <p class="texto_ex">Msg</p>
         <p class="texto_ex">Default</p>
         <p class="texto_ex">NoAccept</p>
