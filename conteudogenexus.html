@@ -269,7 +269,7 @@
         exibir mensagens, impedir a edição de campos e muito mais.</p>
 
 
-        <p class="texto_ex">Error</p>
+        <p class="texto_ex"><span>Error:</span></p>
         <p class="texto_linguagens">A regra Error é usada para interromper o salvamento de uma transação e 
         exibir uma mensagem de erro personalizada ao usuário. Ela normalmente é usada para validar dados 
         antes que a transação seja gravada no banco.</p>
@@ -278,10 +278,48 @@
         <p class="texto_cod"><code>Error("Mensagem de erro") if condição;</code></p>
         <button onclick="copiarTexto(this)"><img src="./imagens/copy.svg" alt="Copiar"></button>
         </div>
-        <p class="texto_ex">Msg</p>
-        <p class="texto_ex">Default</p>
-        <p class="texto_ex">NoAccept</p>
-        <p class="texto_ex">Serial</p>
+
+        <p class="texto_ex"><span>Msg:</span></p>
+        <p class="texto_linguagens">É usada para exibir mensagens automáticas de validação para o usuário.
+        Ela permite que você defina regras condicionais que, ao serem verdadeiras, 
+        mostram uma mensagem e impedem a continuidade da transação até que o problema seja 
+        corrigido.</p>
+        <p class="texto_ex">Exemplo:</p>
+        <div class="container_cod">
+        <p class="texto_cod"><code>msg('O campo esta vazio') if Nome.isempty();</code></p>
+        <button onclick="copiarTexto(this)"><img src="./imagens/copy.svg" alt="Copiar"></button>
+        </div>
+
+        <p class="texto_ex"><span>Default:</span></p>
+        <p class="texto_linguagens">É usada para definir um valor inicial (padrão) para um atributo ou 
+        variável quando a transação é aberta pela primeira vez — ou seja, quando você está inserindo
+        um novo registro.</p>
+        <p class="texto_ex">Exemplo:</p>
+        <div class="container_cod">
+        <p class="texto_cod"><code>Default(data, today());</code></p>
+        <button onclick="copiarTexto(this)"><img src="./imagens/copy.svg" alt="Copiar"></button>
+        </div>
+
+        <p class="texto_ex"><span>NoAccept:</span></p>
+        <p class="texto_linguagens">É usada para impedir que um campo (atributo ou variável) seja editado 
+        pelo usuário em tempo de execução — ou seja, torna o campo somente leitura na 
+        interface da transação.</p>
+        <p class="texto_ex">Exemplo:</p>
+        <div class="container_cod">
+        <p class="texto_cod"><code>DNoAccept(idUsuario);</code></p>
+        <button onclick="copiarTexto(this)"><img src="./imagens/copy.svg" alt="Copiar"></button>
+        </div>
+
+        <p class="texto_ex"><span>Serial:</span></p>
+        <p class="texto_linguagens">É usada para gerar números sequenciais automáticos para um atributo, 
+        geralmente aplicado em códigos primários (IDs) de uma transação. 
+        Ela é uma forma de autonumeração.</p>
+        <p class="texto_ex">Exemplo:</p>
+        <div class="container_cod">
+        <p class="texto_cod"><code>Serial(att1 , att2 , step);</code></p>
+        <button onclick="copiarTexto(this)"><img src="./imagens/copy.svg" alt="Copiar"></button>
+        </div>
+
         <h3 class="secao_titulo3">}</h3>
     </div>
 
