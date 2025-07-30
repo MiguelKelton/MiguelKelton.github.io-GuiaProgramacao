@@ -306,7 +306,7 @@
         interface da transação.</p>
         <p class="texto_ex">Exemplo:</p>
         <div class="container_cod">
-        <p class="texto_cod"><code>DNoAccept(idUsuario);</code></p>
+        <p class="texto_cod"><code>NoAccept(idUsuario);</code></p>
         <button onclick="copiarTexto(this)"><img src="./imagens/copy.svg" alt="Copiar"></button>
         </div>
 
@@ -323,8 +323,31 @@
         <h3 class="secao_titulo3">}</h3>
     </div>
 
+     
+
     <div id="Variaveis" class="secao">
         <h3 class="secao_titulo3">Variaveis {</h3>
+        <h3 class="secao_titulo3">&WebSession{</h3>
+        <a class="link" href="https://wiki.genexus.com/commwiki/wiki?6321,WebSession+data+type">Wiki WebSession data type</br> </br></a>
+        
+        <p class="texto_ex"><span>Set method</span></p>
+        <p class="texto_linguagens">É usada para passar dados de um variavel</p>
+        <p class="texto_ex">Exemplo:</p>
+        <div class="container_cod">
+        <p class="texto_cod"><code>&WebSession.Set('user', &user)</code></p>
+        <button onclick="copiarTexto(this)"><img src="./imagens/copy.svg" alt="Copiar"></button>
+        </div> 
+
+        <p class="texto_ex"><span>Get method</span></p>
+        <p class="texto_linguagens">É usada para pegar dados de um variavel</p>
+        <p class="texto_ex">Exemplo:</p>
+        <div class="container_cod">
+        <p class="texto_cod"><code>&usuario = &WebSession.Get('user')</code></p>
+        <button onclick="copiarTexto(this)"><img src="./imagens/copy.svg" alt="Copiar"></button>
+        </div>  
+
+
+
         <h3 class="secao_titulo3">}</h3>
     </div>
 
@@ -334,8 +357,6 @@
     </div>
 
     </div>
-
-
 
 
     <div id="view" class="secao">
