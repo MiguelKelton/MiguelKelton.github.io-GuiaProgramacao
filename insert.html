@@ -33,7 +33,22 @@
                     </select>
                 </div>
                 
-                <div class="form-group"><label for="estilo">Estilo do Texto</label><select id="estilo"><option value="titulo-grande">Título Grande</option><option value="titulo-medio">Título Médio</option><option value="texto-medio" selected>Texto Médio</option><option value="texto-pequeno">Texto Pequeno</option><option value="comentario">Comentário</option></select></div>
+                <div class="form-group"><label for="estilo">Estilo do Texto</label>
+                    <select id="estilo">
+                        <option value="titulo_linguagens">Título da Pagina (60px; branco)</option>
+                        <option value="secao_titulo">Titulo do Conteudo(50px; branco)</option>
+                        <option value="secao_titulo2" selected>Titulo da Seção (38px; roxo)</option>
+                        <option value="secao_titulo3">Subtitulo Seção (32px; roxo claro)</option>
+                        <option value="subtitulo">Titulo (24px; branco)</option>
+                        <option value="secao_titulo4">Titulo (22px; branco)</option>
+                        <option value="texto_linguagens">Texto Comum (18px; cinza)</option>
+                        <option value="subtexto">Subtexto (???)</option>
+                         <option value="texto_m">Texto branco (25px; branco)</option>
+                        <option value="texto_ex">Texto Exemplo</option>
+                        <option value="subtexto">Linha de Codigo (18px; roxo)</option>
+                    </select>
+                </div>
+
                 <div class="form-group"><label for="titulo">Conteúdo Principal</label><textarea id="titulo" rows="4" required></textarea></div>
                 <div class="form-group"><label for="conteudo">Conteúdo Secundário (Opcional)</label><textarea id="conteudo"></textarea></div>
                 <div class="form-group checkbox-group"><input type="checkbox" id="e_codigo_checkbox" style="width: auto;"><label for="e_codigo_checkbox" style="font-weight: normal; margin: 0;">É um bloco de código?</label></div>
