@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Banco de dados</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/style.css">
+    
+    <style>
+
+        /* Estilos de Bloco de Código */
+        .container_cod { background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; margin: 15px 0; position: relative; border-bottom: 1px solid #eee; }
+        .container_cod .texto_cod { margin: 0; white-space: pre-wrap; word-wrap: break-word; }
+        .container_cod code { font-family: 'Courier New', Courier, monospace; }
+        .container_cod button { position: absolute; top: 10px; right: 10px; background-color: #555; border: none; padding: 5px 8px; }
+
+        /* Estilos de Imagem e Zoom */
+        .imagem-wrapper { cursor: pointer; margin: 15px 0; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .imagem-wrapper .img { max-width: 100%; height: auto; border-radius: 5px; }
+        #zoomContainer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.85); display: none; justify-content: center; align-items: center; z-index: 1000; }
+        #imagemZoom { max-width: 90%; max-height: 90%; object-fit: contain; }
+        #fecharZoom { position: absolute; top: 20px; right: 30px; color: white; font-size: 40px; font-weight: bold; cursor: pointer; }
+    </style>
+</head>
+<body>
+     
+<header>
+    <nav class="nav-bar">
+            <div class="logo">
+                <h1>New</h1>
+            </div>
+            <div class="nav-list">
+                <ul>
+                    <li class="nav-item"><a href="./index.html" class="nav-link">Guia</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Sobre</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link"> Contato</a></li>
+                </ul>
+            </div>
+
+            <div class="login-button">
+                <a href="#"><img class="vetor" src="./imagens/House (1).svg" alt=""></a>
+            </div>
+    
+            <div class="mobile-menu-icon">
+                <button onclick="menuShow()"><img class="icon" src="./imagens/menu_white_36dp.svg" alt=""></button>
+            </div>
+
+
+        </nav>
+    </header>
+
+        <div class="mobile-menu">
+            <ul>
+                <li class="nav-item"><a href="#" class="nav-link">Início</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Projetos</a></li>
+                <li class="nav-item"><a href="#" class="nav-link">Sobre</a></li>
+            </ul>
+    
+            <div class="login-button">
+                <button><a href="#">Entrar</a></button>
+            </div>
+        </div>
+
+    <div class="container">
+            <div id="zoomContainer" onclick="fecharZoom()">
+        <span id="fecharZoom">&times;</span>
+        <img id="imagemZoom" src="" alt="Imagem em zoom">
+    </div>
+
+   
+
+    <main>
+        <div id="conteudos-container"><p class="loading-message">Carregando...</p></div>
+    </main>    
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // --- 1. CONFIGURAÇÃO ---
+        const SUPABASE_URL = 'https://bkyyhimkssvrxrqfwwmz.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJreXloaW1rc3N2cnhycWZ3d216Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTQ1MTk0NTUsImV4cCI6MjA3MDA5NTQ1NX0.TQ868aV76UvU-0Yfzen-vGb67Sn7_AOJGpMZlQYZqD4';
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        const SENHA_SECRETA_DO_ADMIN = 'admin123';
+
+        // --- 2. FUNÇÕES ---
+
+        // Funções de Zoom e Cópia
+        function abrirZoom(wrapper) { /* ...código do zoom... */ }
+        function fecharZoom() { /* ...código do zoom... */ }
+        function copiarTexto(buttonElement) { /* ...código de copiar... */ }
+
+        async function carregarConteudos() {
+            const container = document.getElementById('conteudos-container');
+            const { data, error } = await supabaseClient.from('textos').select('*').order('id', { ascending: true });
+
+            if (error) { container.innerHTML = `<p class="error-message">Erro: ${error.message}</p>`; return; }
+            
+            if (data && data.length > 0) {
+                // Lógica completa para decidir o que renderizar
+                container.innerHTML = '<h2>Conteúdos Publicados</h2>' + data.map(item => {
+                    // Prioridade 1: Imagem
+                    if (item.url_imagem) {
+                        return `<div class="imagem-wrapper" onclick="abrirZoom(this)"><img class="img" src="${item.url_imagem}" alt="Imagem do post"></div>`;
+                    } 
+                    // Prioridade 2: Bloco de Código
+                    else if (item.e_codigo) {
+                        return `<div class="container_cod"><p class="texto_cod"><code>${item.titulo}</code></p><button onclick="copiarTexto(this)"><img src="./imagens/copy.svg" alt="Copiar"></button></div>`;
+                    } 
+                    // Prioridade 3: Texto com Estilo
+                    else {
+                        return `<div class="conteudo-item"><div class="${item.estilo || 'texto-medio'}">${item.titulo}</div>${item.conteudo ? `<p>${item.conteudo}</p>` : ''}</div>`;
+                    }
+                }).join('');
+            } else {
+                container.innerHTML = '<p class="loading-message">Nenhum conteúdo encontrado.</p>';
+            }
+        }
+        
+
+
+        // --- 3. EXECUÇÃO INICIAL ---
+        document.getElementById('add-content-form')
+        carregarConteudos();
+
+        
+        // --- Funções auxiliares completas ---
+        function abrirZoom(wrapper) { const i=wrapper.querySelector('img'),z=document.getElementById('imagemZoom');z.src=i.src;document.getElementById('zoomContainer').style.display='flex'; }
+        function fecharZoom() { document.getElementById('zoomContainer').style.display='none'; }
+        function copiarTexto(b){const t=b.parentElement.querySelector('.texto_cod code').innerText;navigator.clipboard.writeText(t).then(()=>{const o=b.innerHTML;b.innerHTML='Copiado!';b.disabled=!0;setTimeout(()=>{b.innerHTML=o;b.disabled=!1},2e3)}).catch(e=>{console.error('Erro:',e);alert('Falha ao copiar')})}
+    </script>
+</body>
+</html>
